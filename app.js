@@ -14,6 +14,17 @@ const localCache = {
 // Current encyclopedia category
 let currentCategory = 'spells';
 
+// Helper function to convert category to cache key
+function getCacheKey(category) {
+    const mapping = {
+        'spells': 'spells',
+        'monsters': 'monsters',
+        'equipment': 'equipment',
+        'magic-items': 'magicItems'
+    };
+    return mapping[category] || category;
+}
+
 // Initialize the application
 document.addEventListener('DOMContentLoaded', () => {
     initializeCharacterBuilder();
@@ -236,7 +247,8 @@ async function searchEncyclopedia() {
         const data = await response.json();
         
         // Cache the results
-        localCache[currentCategory] = data.results;
+        const cacheKey = getCacheKey(currentCategory);
+        localCache[cacheKey] = data.results;
         
         // Filter results based on search term
         let filteredResults = data.results;
