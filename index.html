@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D 5e Character Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>D&D 5e Character Sheet Builder</h1>
+        </header>
+
+        <div class="content">
+            <!-- Character Builder Section -->
+            <section class="character-builder">
+                <h2>Character Information</h2>
+                
+                <div class="form-group">
+                    <label for="character-name">Character Name:</label>
+                    <input type="text" id="character-name" placeholder="Enter character name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="race-select">Race:</label>
+                        <select id="race-select">
+                            <option value="">Select a race...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="class-select">Class:</label>
+                        <select id="class-select">
+                            <option value="">Select a class...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="level">Level:</label>
+                        <input type="number" id="level" min="1" max="20" value="1">
+                    </div>
+                </div>
+
+                <h3>Ability Scores</h3>
+                <div class="ability-scores">
+                    <div class="ability-score">
+                        <label>STR</label>
+                        <input type="number" id="strength" min="1" max="20" value="10">
+                        <div class="modifier" id="str-modifier">+0</div>
+                    </div>
+                    <div class="ability-score">
+                        <label>DEX</label>
+                        <input type="number" id="dexterity" min="1" max="20" value="10">
+                        <div class="modifier" id="dex-modifier">+0</div>
+                    </div>
+                    <div class="ability-score">
+                        <label>CON</label>
+                        <input type="number" id="constitution" min="1" max="20" value="10">
+                        <div class="modifier" id="con-modifier">+0</div>
+                    </div>
+                    <div class="ability-score">
+                        <label>INT</label>
+                        <input type="number" id="intelligence" min="1" max="20" value="10">
+                        <div class="modifier" id="int-modifier">+0</div>
+                    </div>
+                    <div class="ability-score">
+                        <label>WIS</label>
+                        <input type="number" id="wisdom" min="1" max="20" value="10">
+                        <div class="modifier" id="wis-modifier">+0</div>
+                    </div>
+                    <div class="ability-score">
+                        <label>CHA</label>
+                        <input type="number" id="charisma" min="1" max="20" value="10">
+                        <div class="modifier" id="cha-modifier">+0</div>
+                    </div>
+                </div>
+
+                <div class="character-info-display" id="character-info">
+                    <h3>Character Details</h3>
+                    <div id="race-details"></div>
+                    <div id="class-details"></div>
+                </div>
+            </section>
+
+            <!-- Encyclopedia Section -->
+            <section class="encyclopedia">
+                <h2>D&D 5e Encyclopedia</h2>
+                
+                <div class="encyclopedia-tabs">
+                    <button class="tab-btn active" data-category="spells">Spells</button>
+                    <button class="tab-btn" data-category="monsters">Monsters</button>
+                    <button class="tab-btn" data-category="equipment">Equipment</button>
+                    <button class="tab-btn" data-category="magic-items">Magic Items</button>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="encyclopedia-search" placeholder="Search...">
+                    <button id="search-btn">Search</button>
+                </div>
+
+                <div id="encyclopedia-results" class="results-container">
+                    <p class="info-text">Select a category and search for items</p>
+                </div>
+
+                <div id="encyclopedia-detail" class="detail-container" style="display: none;">
+                    <button id="close-detail">← Back to results</button>
+                    <div id="detail-content"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
